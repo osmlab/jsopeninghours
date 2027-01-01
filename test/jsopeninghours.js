@@ -1,6 +1,6 @@
 if (typeof require !== 'undefined') {
     expect = require('expect.js');
-    jsoh = require('../');
+    jsoh = require('../').compute;
 }
 
 describe('Opening Hours parser', function() {
@@ -42,6 +42,11 @@ describe('Opening Hours parser', function() {
             expect(jsoh("Mo-Sa 08:00-13:00,14:00-18:00")).to.eql(null);
             expect(jsoh("Mo-Su 11:30-15:00, 17:00-24:00")).to.eql(null);
         });
+    });
+    it('accepts single-digit hours and returns padded times', function() {
+        expect(jsoh("8:30-14:00")).to.eql(jsoh("08:30-14:00"));
+        expect(jsoh("Mo-Fr 0:05-9:30")).to.eql(jsoh("Mo-Fr 00:05-09:30"));
+        expect(jsoh("8:3-14:00")).to.eql(null);
     });
     describe('one range of days', function() {
         it('should be open weekdays 8:30am to 8:00pm', function() {
