@@ -20,7 +20,7 @@ var days = ['mo', 'tu', 'we', 'th', 'fr', 'sa', 'su'];
             }
 
             var dayregex = /^(mo|tu|we|th|fr|sa|su)\-?(mo|tu|we|th|fr|sa|su)?$/,
-                timeregex = /^\s*(\d\d:\d\d)\-(\d\d:\d\d)\s*$/,
+                timeregex = /^\s*(\d?\d:\d\d)\-(\d?\d:\d\d)\s*$/,
                 dayranges = text.toLowerCase().split(/\s*;\s*/),
                 dayrange;
             while((dayrange = dayranges.shift())) {
@@ -51,8 +51,8 @@ var days = ['mo', 'tu', 'we', 'th', 'fr', 'sa', 'su'];
                         var timematches = daytime.match(timeregex);
 
                         if (timematches.length === 3) {
-                            starttime = timematches[1];
-                            endtime = timematches[2];
+                            starttime = ('0' + timematches[1]).slice(-5);
+                            endtime = ('0' + timematches[2]).slice(-5);
                         } else {
                             return null;
                         }
